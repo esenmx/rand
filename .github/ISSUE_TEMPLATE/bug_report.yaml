@@ -39,7 +39,7 @@ body:
     attributes:
       label: Dart SDK version
       description: Output of `dart --version`.
-      placeholder: 3.13.0
+      placeholder: 3.14.0
     validations:
       required: true
   - type: dropdown

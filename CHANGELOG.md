@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Requires Dart 3.14 (was 3.13).
+
 ## 6.0.1 - 2026-11-27
 
 ### Changed
