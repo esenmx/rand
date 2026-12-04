@@ -43,19 +43,19 @@ chat history) on top of these primitives, see
 `rand` uses two RNGs. Every non-cryptographic method draws from a replaceable
 `Random`; the cryptographic ones always use `Random.secure()`.
 
-```dart
+```dart @example /test/doc/seeding.dart#seed
 Rand.seed(42);
-Rand.fullName();  // 'Sophia Tran'
-Rand.email();     // 'david88@example.com'
-Rand.ipv4();      // '143.61.48.184'
-Rand.password();  // 12 chars, CSPRNG — not seeded
-Rand.color();     // CssColors.darkKhaki
-Rand.dateTime();  // 1972-02-25 21:42:51.597617Z
+Rand.fullName(); // 'Sophia Tran'
+Rand.email(); // 'david88@example.com'
+Rand.ipv4(); // '143.61.48.184'
+Rand.password(); // 12 chars, CSPRNG — not seeded
+Rand.color(); // CssColors.darkKhaki
+Rand.dateTime(); // 1972-02-25 21:42:51.597617Z
 // 10 draws, 'common' 100 times as likely as 'rare'
 Rand.sample(['rare', 'common'], count: 10, weights: [1, 100]);
 ```
 
-```dart
+```dart @example /test/doc/seeding_rng.dart#rng
 import 'dart:math';
 
 void main() {
@@ -89,13 +89,16 @@ all of these.
 
 Pick a random seed per test and print it only when the test fails:
 
-```dart
+```dart @example /test/doc/seeding_per_test.dart#per-test
 import 'package:test/test.dart';
 
-setUp(() {
-  Rand.seed(); // random seed in [0, 2^32)
-  printOnFailure('Rand seed: ${Rand.currentSeed}'); // replay with Rand.seed(n)
-});
+void main() {
+  setUp(() {
+    Rand.seed(); // random seed in [0, 2^32)
+    // replay with Rand.seed(n)
+    printOnFailure('Rand seed: ${Rand.currentSeed}');
+  });
+}
 ```
 
 Seed in `setUp`, not `setUpAll`: each test starts from the same state whatever

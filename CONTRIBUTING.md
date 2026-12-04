@@ -5,9 +5,11 @@
    - `git ls-files -z -- '*.dart' | xargs -0 dart format --output=none --set-exit-if-changed`
    - `dart analyze --fatal-infos --fatal-warnings`
    - `dart test`
+   - `dart run snippets@^0.9.0 validate`
    - `dart pub publish --dry-run`
 
 <!-- rules: start (generated, do not edit) -->
+
 ## Rules
 
 These hold for every change, whoever or whatever writes it.
@@ -48,8 +50,11 @@ A callback or name does what it says, or it doesn't exist.
   (install line plus the smallest real example).
 - Markdown stays within 80 columns, code blocks included, except tables (must
   not scroll sideways on pub.dev) and `skills/**/*.md` (unwrapped for token
-  efficiency). Dart blocks in the README, `doc/` and skills are analyzed with
-  the package lints (`tool/check_snippets.dart`).
+  efficiency). Dart blocks in the README, `doc/` and skills are `@example`
+  regions of real code under `test/doc/`, analyzed with the package lints: edit
+  the code there and run `dart run snippets@^0.9.0 update`, never the block
+  itself. A block that is not meant to compile is a plain fence after a
+  `<!-- no-compile -->` line.
 
 ### Changes and releases
 
@@ -59,4 +64,5 @@ A callback or name does what it says, or it doesn't exist.
   the top if missing. Never edit `version:`, tag or publish: the maintainer
   releases.
 - Secrets never go in git.
+
 <!-- rules: end -->

@@ -2,14 +2,14 @@
 
 ## Numbers
 
-```dart
-Rand.integer();                    // [0, 2^31)
-Rand.integer(min: 50, max: 100);   // 50..99
-Rand.float();                      // [0.0, 1.0), like nextDouble
-Rand.float(min: 10, max: 20);      // [10.0, 20.0)
-Rand.latitude();                   // -90..90, 5 decimal places
-Rand.longitude(precision: 3);      // -180..180, 3 decimal places
-Rand.charCode();                   // base62 code point (int)
+```dart @example /test/doc/generators.dart#numbers
+Rand.integer(); // [0, 2^31)
+Rand.integer(min: 50, max: 100); // 50..99
+Rand.float(); // [0.0, 1.0), like nextDouble
+Rand.float(min: 10, max: 20); // [10.0, 20.0)
+Rand.latitude(); // -90..90, 5 decimal places
+Rand.longitude(precision: 3); // -180..180, 3 decimal places
+Rand.charCode(); // base62 code point (int)
 ```
 
 `integer(max: list.length)` is always a valid index of a non-empty list (or just
@@ -18,11 +18,11 @@ throws — pass a `max`.
 
 ## Probability
 
-```dart
-Rand.boolean();                         // 50% true
-Rand.boolean(trueChance: 90);           // 90% true
-Rand.boolean(trueChance: 99.9);         // 99.9% true
-Rand.nullable('value');                 // 50% null, useful in fixtures
+```dart @example /test/doc/generators.dart#probability
+Rand.boolean(); // 50% true
+Rand.boolean(trueChance: 90); // 90% true
+Rand.boolean(trueChance: 99.9); // 99.9% true
+Rand.nullable('value'); // 50% null, useful in fixtures
 Rand.nullable('value', nullChance: 90); // 90% null
 ```
 
@@ -30,14 +30,14 @@ Rand.nullable('value', nullChance: 90); // 90% null
 
 Lorem ipsum from a built-in corpus.
 
-```dart
-Rand.word();                       // 'lorem'
-Rand.words(count: 5);              // 'amet consectetur adipiscing elit sed'
+```dart @example /test/doc/generators.dart#text
+Rand.word(); // 'lorem'
+Rand.words(count: 5); // 'amet consectetur adipiscing elit sed'
 Rand.words(count: 3, separator: '-');
-Rand.sentence();                   // 'Lorem ipsum dolor sit amet.'
-Rand.sentence(count: 3);           // 3 unique sentences joined by ' '
-Rand.paragraph(count: 3);          // 3 sentences joined by ' '
-Rand.article(count: 5);            // 5 paragraphs separated by '\n\n'
+Rand.sentence(); // 'Lorem ipsum dolor sit amet.'
+Rand.sentence(count: 3); // 3 unique sentences joined by ' '
+Rand.paragraph(count: 3); // 3 sentences joined by ' '
+Rand.article(count: 5); // 5 paragraphs separated by '\n\n'
 ```
 
 `words(count: N)` and `sentence(count: N)` use `subset` — the same word/sentence
@@ -47,13 +47,13 @@ repeats, call `word()` / `sentence()` N times yourself, or use
 
 ## Identity and geo
 
-```dart
-Rand.firstName();   // 'Olivia'
-Rand.lastName();    // 'Thompson'
-Rand.fullName();    // 'James Michael Wilson' — 0..2 weighted middle names
-Rand.alias();       // 'Achilles'
-Rand.city();        // 'Boston'
-Rand.geoPoint();    // (lat: 42.36011, lng: -71.05891) — named record
+```dart @example /test/doc/generators.dart#identity
+Rand.firstName(); // 'Olivia'
+Rand.lastName(); // 'Thompson'
+Rand.fullName(); // 'James Michael Wilson' — 0..2 weighted middle names
+Rand.alias(); // 'Achilles'
+Rand.city(); // 'Boston'
+Rand.geoPoint(); // (lat: 42.36011, lng: -71.05891) — named record
 ```
 
 Corpora are US/English-leaning. For locale-aware data, reach for
@@ -65,17 +65,17 @@ gives ±90 / ±180 half the weight of other values.
 
 ## Networking
 
-```dart
-Rand.email();                       // 'olivia42@example.com'
+```dart @example /test/doc/generators.dart#networking
+Rand.email(); // 'olivia42@example.com'
 Rand.email(domain: 'mycompany.io'); // 'james7@mycompany.io'
-Rand.ipv4();                        // '203.0.113.42'
-Rand.ipv6();                        // '2001:0db8:85a3:0000:0000:8a2e:0370:7334'
-Rand.mac();                         // '3a:5f:9c:8e:2d:71'
-Rand.mac(separator: '-');           // '3a-5f-9c-8e-2d-71'
-Rand.hex(length: 40);               // git-SHA-shaped opaque hex
-Rand.semver();                      // '3.7.42'
-Rand.digits();                      // '047215'
-Rand.slug();                        // 'lorem-ipsum-dolor'
+Rand.ipv4(); // '203.0.113.42'
+Rand.ipv6(); // '2001:0db8:85a3:0000:0000:8a2e:0370:7334'
+Rand.mac(); // '3a:5f:9c:8e:2d:71'
+Rand.mac(separator: '-'); // '3a-5f-9c-8e-2d-71'
+Rand.hex(length: 40); // git-SHA-shaped opaque hex
+Rand.semver(); // '3.7.42'
+Rand.digits(); // '047215'
+Rand.slug(); // 'lorem-ipsum-dolor'
 ```
 
 `email` picks its default domain from a built-in list of RFC 2606 reserved names
@@ -88,12 +88,12 @@ of these use the non-secure RNG and are reproducible under `Rand.seed`.
 
 ## IDs
 
-```dart
+```dart @example /test/doc/generators.dart#ids
 final instant = DateTime.utc(2026, 10, 3, 12, 34, 56, 789);
-Rand.uuidV4();                     // '1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed'
-Rand.uuidV7(time: instant);        // '01a101c2-a895-7…'
+Rand.uuidV4(); // '1b9d6bcd-bbfd-4b2d-9b5d-ab8dfbbd4bed'
+Rand.uuidV7(time: instant); // '01a101c2-a895-7…'
 Rand.uuidV7(time: DateTime.now()); // live clock
-Rand.ulid(time: instant);          // '01M40W5A4N…', 26 chars
+Rand.ulid(time: instant); // '01M40W5A4N…', 26 chars
 ```
 
 All three draw from the non-cryptographic RNG, so they reproduce under `seed`,
@@ -105,8 +105,8 @@ within one; a `time` before 1970 or past year 10889 throws. Production IDs →
 
 ## Time
 
-```dart
-Rand.dateTime();                              // [1970-01-01, 2038-01-01) UTC
+```dart @example /test/doc/generators.dart#time
+Rand.dateTime(); // [1970-01-01, 2038-01-01) UTC
 Rand.dateTime(min: DateTime.utc(2020), max: DateTime.utc(2025));
 Rand.duration(max: const Duration(days: 30)); // 0 to 30 days
 Rand.duration(min: const Duration(days: 1), max: const Duration(days: 30));
@@ -120,18 +120,21 @@ bits.
 
 ## Collections
 
-```dart
+```dart @example /test/doc/generators_collections.dart#collections
 enum Status { active, suspended, deleted }
+
 final fruits = ['apple', 'orange', 'lemon', 'grape', 'kiwi'];
 final scores = {'Alice': 95, 'Bob': 87};
 
-Rand.element(fruits);              // 'orange'
-Rand.enumValue(Status.values);     // Status.suspended — typed enum draw
-Rand.subset({1, 2, 3, 4, 5}, count: 3); // {2, 5, 1} — unique elements
-Rand.shuffled(fruits);             // ['kiwi', 'grape', 'apple', ...] — copy
-Rand.mapKey(scores);               // 'Bob'
-Rand.mapValue(scores);             // 95
-Rand.mapEntry(scores);             // MapEntry('Alice', 95)
+void main() {
+  Rand.element(fruits); // 'orange'
+  Rand.enumValue(Status.values); // Status.suspended — typed enum draw
+  Rand.subset({1, 2, 3, 4, 5}, count: 3); // {2, 5, 1} — unique elements
+  Rand.shuffled(fruits); // ['kiwi', 'grape', 'apple', ...] — copy
+  Rand.mapKey(scores); // 'Bob'
+  Rand.mapValue(scores); // 95
+  Rand.mapEntry(scores); // MapEntry('Alice', 95)
+}
 ```
 
 Pick the right call:
@@ -153,7 +156,7 @@ has duplicates.
 
 `sample` draws with replacement, optionally weighted.
 
-```dart
+```dart @example /test/doc/generators.dart#sample
 // Loot box: weights are relative, so 1 : 10 : 100 is ~0.9% / ~9% / ~90%
 final loot = Rand.sample(
   ['Legendary', 'Rare', 'Common'],
@@ -172,14 +175,14 @@ unless `count` is 0. For a _secure_ sample, draw from your own generator —
 
 ## Colors
 
-```dart
-final c = Rand.color();  // CssColors.coral
-final name = c.name;     // 'coral'
-final argb = c.argb;     // 0xFFFF7F50 — ARGB packed int
+```dart @example /test/doc/generators.dart#colors
+final c = Rand.color(); // CssColors.coral
+final name = c.name; // 'coral'
+final argb = c.argb; // 0xFFFF7F50 — ARGB packed int
 final isDark = c.isDark; // computed via YIQ luminance
 
-Rand.colorDark();        // dark colors only — good for light backgrounds
-Rand.colorLight();       // light colors only — good for dark backgrounds
+Rand.colorDark(); // dark colors only — good for light backgrounds
+Rand.colorLight(); // light colors only — good for dark backgrounds
 ```
 
 148 CSS named variants. The `argb` int is Flutter-friendly: `Color(c.argb)`
@@ -190,14 +193,14 @@ own contrast helper, e.g. [`fluiver`](https://pub.dev/packages/fluiver)'s
 
 ## Cryptographic tokens
 
-```dart
-Rand.bytes(length: 32);      // Uint8List, always Random.secure()
-Rand.nonce();                // 16-char base62, always Random.secure()
+```dart @example /test/doc/generators.dart#tokens
+Rand.bytes(length: 32); // Uint8List, always Random.secure()
+Rand.nonce(); // 16-char base62, always Random.secure()
 Rand.nonce(length: 32);
-Rand.password();             // 12-char mixed-charset, always Random.secure()
+Rand.password(); // 12-char mixed-charset, always Random.secure()
 Rand.password(length: 20, symbols: false);
-Rand.base64();               // 16 bytes encoded, always Random.secure()
-Rand.secureCharCode();       // base62 code point, always Random.secure()
+Rand.base64(); // 16 bytes encoded, always Random.secure()
+Rand.secureCharCode(); // base62 code point, always Random.secure()
 
 // The 62 characters nonce, secureCharCode and charCode draw from
 const alphabet = Rand.base62Alphabet; // 0-9, then A-Z, then a-z

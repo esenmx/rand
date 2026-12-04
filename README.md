@@ -22,7 +22,7 @@ dart pub add dev:rand
 
 App code uses it too (demo data, prototypes)? Run `dart pub add rand` instead.
 
-```dart
+```dart @example /test/doc/readme_quick_start.dart#quick-start
 import 'dart:convert';
 
 import 'package:rand/rand.dart';

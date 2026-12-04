@@ -44,7 +44,7 @@ Compose primitives flatly; full User/Address/Order/Paginated/ChatHistory compose
 
 ## Networking, strings, geo & colors (reproducible under `seed`)
 
-```dart
+```dart @example /test/doc/skill.dart#networking
 Rand.email(); // 'olivia42@example.com', RFC 2606 domains
 Rand.email(domain: 'mycompany.io');
 Rand.ipv4(); // not filtered for reserved ranges
