@@ -1,7 +1,3 @@
-// dart2js' secure RNG throws under node.
-@TestOn('!node')
-library;
-
 import 'dart:convert';
 
 import 'package:checks/checks.dart';

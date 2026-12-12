@@ -6,6 +6,12 @@
 
 - Requires Dart 3.14 (was 3.13).
 
+### Fixed
+
+- `doc/generators.md` no longer says crypto methods throw under
+  `dart test -p node`: they run there with `package:test` 1.34.0 or newer on
+  Node.js 19 or newer, and still throw in dart2js output run directly on Node.
+
 ## 6.0.1 - 2026-11-27
 
 ### Changed

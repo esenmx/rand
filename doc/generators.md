@@ -218,5 +218,7 @@ Three rules:
 3. **`bytes` and `nonce` are always secure** post-v4 — the `secure:` parameter
    is gone.
 
-Crypto methods throw under `dart test -p node`: dart2js has no secure RNG there.
-Every other method works.
+Crypto methods run under `dart test -p node` with `package:test` 1.34.0 or newer
+on Node.js 19 or newer; the Node preamble of older test runners broke
+`Random.secure()`. dart2js output run directly on Node, outside the test runner,
+has no `self`, so crypto methods throw there. Every other method works.
