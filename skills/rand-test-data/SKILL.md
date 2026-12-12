@@ -40,7 +40,7 @@ description: Generate random Dart test data via `package:rand` — names, emails
 |Replayable random seed|`Rand.seed(); printOnFailure('Rand seed: ${Rand.currentSeed}')` in `setUp`|
 |Seedable test IDs|`Rand.uuidV4()` / `Rand.uuidV7(time: t)` / `Rand.ulid(time: t)` (`time` required)|
 
-Compose primitives flatly; full User/Address/Order/Paginated/ChatHistory composers in [`example/recipes.dart`](../../example/recipes.dart).
+Compose primitives flatly; full User/Address/Order/Paginated/ChatHistory composers in [`example/recipes.dart`](https://github.com/esenmx/rand/blob/main/example/recipes.dart).
 
 ## Networking, strings, geo & colors (reproducible under `seed`)
 

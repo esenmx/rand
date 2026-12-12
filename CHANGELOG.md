@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- The `rand-test-data` agent skill links to `example/recipes.dart` on GitHub,
+  so the link works when the skill is installed on its own.
+
 ## 6.0.2 - 2026-12-12
 
 ### Changed
