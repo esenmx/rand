@@ -16,27 +16,25 @@ part of '../rand.dart';
 /// Cryptographic methods ([Rand.bytes], [Rand.nonce], [Rand.password],
 /// [Rand.base64], [Rand.secureCharCode]) exist only on [Rand]: they never
 /// draw from a seedable RNG.
-final class RandGen
-    with
-        _Booleans,
-        _Numbers,
-        _Time,
-        _Collections,
-        _Sampling,
-        _Text,
-        _Identity,
-        _Colors,
-        _Networking,
-        _Ids {
+final class RandGen(
+  /// The underlying [Random] instance.
+  @override final Random rng,
+) with
+    _Booleans,
+    _Numbers,
+    _Time,
+    _Collections,
+    _Sampling,
+    _Text,
+    _Identity,
+    _Colors,
+    _Networking,
+    _Ids {
   /// Creates a generator drawing from [rng].
-  new(this.rng);
+  this;
 
   /// Creates a generator drawing from `Random(seed)`.
   new seeded(int seed) : this(Random(seed));
-
-  /// The underlying [Random] instance.
-  @override
-  final Random rng;
 }
 
 final class _Secure with _Crypto {
@@ -46,11 +44,6 @@ final class _Secure with _Crypto {
   Random get secureRng => _rng ??= .secure();
 }
 
-final class _Scope {
-  new(this.gen, this.seed);
-
-  RandGen gen;
-  int? seed;
-}
+final class _Scope(var RandGen gen, var int? seed);
 
 final Object _scopeKey = Object();

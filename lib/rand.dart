@@ -52,9 +52,7 @@ part 'data/lorem.dart';
 /// reproducibility, or [withSeed] to scope a seed to one callback. For an
 /// explicitly injected, independent stream use [RandGen]. Cryptographic
 /// methods are always secure and ignore these mutators.
-final class Rand {
-  const new _();
-
+final class const Rand._() {
   static final _Scope _root = _Scope(RandGen(Random()), null);
   static final _Secure _s = _Secure();
   static _Scope get _scope => Zone.current[_scopeKey] as _Scope? ?? _root;

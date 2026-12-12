@@ -4,11 +4,7 @@ import 'package:checks/checks.dart';
 import 'package:rand/rand.dart';
 import 'package:test/test.dart';
 
-final class _FixedDouble implements Random {
-  new(this.value);
-
-  final double value;
-
+final class _FixedDouble(final double value) implements Random {
   @override
   double nextDouble() => value;
 

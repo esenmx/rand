@@ -89,21 +89,17 @@ _Address _buildAddress() {
   );
 }
 
-class _LineItem {
-  new({required this.sku, required this.qty, required this.price});
+class _LineItem({
+  required final String sku,
+  required final int qty,
+  required final double price,
+});
 
-  final String sku;
-  final int qty;
-  final double price;
-}
-
-class _Order {
-  new({required this.id, required this.items, required this.total});
-
-  final String id;
-  final List<_LineItem> items;
-  final double total;
-}
+class _Order({
+  required final String id,
+  required final List<_LineItem> items,
+  required final double total,
+});
 
 _Order _buildOrder({required int itemCount}) {
   final items = List.generate(itemCount, (_) {
